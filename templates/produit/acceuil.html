@@ -10,28 +10,45 @@
 			<a class="btn btn-primary  btn-sm btn-block" href="">Créer Un Client</a>
 			<table class="table table-sm">
 				<tr>
-					<th></th>
-					<th>Clients</th>
-					<th>Commandes</th>
+					<th>ID</th>
+					<th>Client</th>
+					<th>Téléphone</th> 
 				</tr>
-
+				{% for client in clients %}
+				<tr>
+					<th>{{ client.id }}</th>
+					<th>{{ client.nom }}</th>
+					<th>{{ client.telephone }}</th>
+				</tr>
+				{% endfor %}
 			</table>
 		</div>
 	</div>
 
 	<div class="col-md-7">
-		<h5>Les 5 Dernières Comamndes</h5>
+		<h5> Toutes Les Comamndes</h5>
 		<hr>
 		<div class="card card-body">
 			<a class="btn btn-primary  btn-sm btn-block" href="">Ajouter une Commande</a>
 			<table class="table table-sm">
 				<tr>
 					<th>Produit</th>
-					<th>Date de la commande</th>
+					<th>Client</th>
+					<th>Date</th>
 					<th>Status</th>
 					<th>Mise à Jour</th>
 					<th>Supprimer</th>
 				</tr>
+				{% for commande in commandes %}
+				<tr>
+					<th>{{commande.produit}}</th>
+					<th>{{commande.client}}</th>
+					<th>{{commande.date_creation}}</th>
+					<th>{{commande.status}}</th>
+					<th><a href="">Mise à Jour</a></th>
+					<th><a href="">Supprimer</a></th>
+				</tr>
+				{% endfor %}
 
 			</table>
 		</div>
